@@ -1,0 +1,267 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fig.css">
+<style>
+.slide{width:1600px;height:900px;padding:40px 56px 36px;display:flex;flex-direction:column;gap:16px}
+.route{display:grid;grid-template-columns:330px 110px minmax(0,1fr) 110px 430px;align-items:center;margin-top:6px}
+.callers{display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.cl .name{font-size:19px}
+.cl .desc{font-size:16px;margin-top:2px}
+.px{padding:22px 24px}
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.st{display:flex;gap:12px;align-items:center;font-family:var(--fbody);font-size:19px;color:var(--ink)}
+.classes{display:flex;flex-direction:column;gap:12px}
+.mc{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.mc .name{font-size:20px}
+.mc .desc{font-size:16px}
+.mc .foot{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.mc .chip{font-size:12px}
+.logs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;position:relative}
+.lg{padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.lg .name{font-size:18px;white-space:normal}
+.lg .desc{font-size:15.5px;margin-top:0}
+.lg .k{align-self:flex-start;font-size:12.5px;padding:4px 8px}
+.chev{position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:22px;z-index:2;background:var(--bg);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.lgwrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.side2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:2px}
+</style>
+<div id="fig" class="slide">
+  <div>
+    <h1>LLM proxy</h1>
+    <div class="sub">One open-llm-proxy Deployment sends each chat request to a provider by model id, and logs every request and response.</div>
+  </div>
+
+  <div class="lane">Routing</div>
+  <div class="route">
+    <div class="callers">
+      <div class="card cl"><div class="tile blue sm"><svg
+  class="ic lucide lucide-app-window"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+  <path d="M10 4v4" />
+  <path d="M2 8h20" />
+  <path d="M6 4v4" />
+</svg></div><div><div class="name">GLEN apps</div><div class="desc">Each app's nginx forwards /api/llm/ and adds the key.</div></div></div>
+      <div class="card cl"><div class="tile sage sm"><svg
+  class="ic lucide lucide-flask-conical"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg></div><div><div class="name">Benchmark runner</div><div class="desc">Headless Jobs that drive the same agent loop.</div></div></div>
+      <div class="card cl"><div class="tile ext sm"><svg
+  class="ic lucide lucide-terminal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="4 17 10 11 4 5" />
+  <line x1="12" x2="20" y1="19" y2="19" />
+</svg></div><div><div class="name">Other clients</div><div class="desc">Anything holding the proxy key.</div></div></div>
+    </div>
+    <div class="arrow"><div class="lbl">OpenAI-style<br>chat request</div><span class="arr" data-dir="right" data-len="96"></span></div>
+    <div class="card px">
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="tile terra"><svg
+  class="ic lucide lucide-key-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+</svg></div>
+        <div style="flex:1"><div class="head" style="display:flex;justify-content:space-between;align-items:baseline"><div class="name">open-llm-proxy</div><div class="kind">Deployment ×3</div></div>
+        <div class="desc" style="margin-top:2px">biodiversity namespace, one in-cluster service</div></div>
+      </div>
+      <div class="steps">
+        <div class="st"><span class="step">1</span>Check the proxy key</div>
+        <div class="st"><span class="step">2</span>Match the model id to a provider</div>
+        <div class="st"><span class="step">3</span>Forward with that provider's key</div>
+        <div class="st"><span class="step">4</span>Log the request and the response</div>
+      </div>
+      <div style="margin-top:16px"><span class="repo"><svg
+  class="ic lucide lucide-github"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+  <path d="M9 18c-4.51 2-5-2-7-2" />
+</svg>boettiger-lab/open-llm-proxy</span></div>
+    </div>
+    <div class="arrow"><div class="lbl">by model id</div><span class="arr" data-dir="right" data-len="96"></span></div>
+    <div class="classes">
+      <div class="card mc"><div class="tile terra sm"><svg
+  class="ic lucide lucide-cpu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="16" height="16" x="4" y="4" rx="2" />
+  <rect width="6" height="6" x="9" y="9" rx="1" />
+  <path d="M15 2v2" />
+  <path d="M15 20v2" />
+  <path d="M2 15h2" />
+  <path d="M2 9h2" />
+  <path d="M20 15h2" />
+  <path d="M20 9h2" />
+  <path d="M9 2v2" />
+  <path d="M9 20v2" />
+</svg></div><div><div class="name">NRP hosted models</div><div class="desc">Open-weight models served on NRP. Any id not claimed by another provider goes here.</div></div></div>
+      <div class="card mc"><div class="tile ext sm"><svg
+  class="ic lucide lucide-cloud"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+</svg></div><div><div class="name">Commercial APIs</div><div class="desc">OpenRouter for ids with a vendor prefix, and Anthropic for claude ids.</div>
+        <div class="foot"><span class="chip">z-ai/</span><span class="chip">deepseek/</span><span class="chip">qwen/</span><span class="chip">claude-</span></div></div></div>
+      <div class="card mc"><div class="tile blue sm"><svg
+  class="ic lucide lucide-server"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" />
+</svg></div><div><div class="name">DSE hardware</div><div class="desc">vLLM on the lab's own GPU servers, matched by exact id.</div>
+        <div class="foot"><span class="chip">nimbus</span><span class="chip">cirrus</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="lane" style="margin-top:8px">Logging</div>
+  <div class="lgwrap">
+    <div class="card lg"><span class="kind">Every 60 seconds</span><div class="name">Raw JSONL</div><div class="desc">Each worker flushes its records to the log bucket on NRP Ceph, with credentials scrubbed.</div><span class="k bkt">logs-open-llm-proxy</span><span class="chev"><svg
+  class="ic lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></div>
+    <div class="card lg"><span class="kind">Daily at 03:00 UTC</span><div class="name">Daily Parquet</div><div class="desc">A CronJob rolls the day into tables of entries, of turns and of sessions.</div><span class="k cron"><svg
+  class="ic lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+</svg>consolidate-daily</span><span class="chev"><svg
+  class="ic lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></div>
+    <div class="card lg"><span class="kind">Monthly on day 2</span><div class="name">Monthly Parquet</div><div class="desc">Completed months merge into one file each, kept indefinitely.</div><span class="k cron"><svg
+  class="ic lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+</svg>consolidate-monthly</span></div>
+    <div class="card lg"><span class="kind">Hourly</span><div class="name">Read-only mirror</div><div class="desc">Today's records copy to rustfs, where a scoped key can read them but change nothing.</div><span class="k cron"><svg
+  class="ic lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+</svg>mirror-raw-hourly</span></div>
+  </div>
+</div>
+<script src="../arrows.js"></script>

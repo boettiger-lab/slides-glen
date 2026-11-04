@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fig.css">
+<style>
+.slide{width:1600px;height:900px;padding:40px 56px 36px;display:flex;flex-direction:column;gap:16px}
+.route{display:grid;grid-template-columns:330px 110px minmax(0,1fr) 110px 430px;align-items:center;margin-top:6px}
+.callers{display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.cl .name{font-size:19px}
+.cl .desc{font-size:16px;margin-top:2px}
+.px{padding:22px 24px}
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.st{display:flex;gap:12px;align-items:center;font-family:var(--fbody);font-size:19px;color:var(--ink)}
+.classes{display:flex;flex-direction:column;gap:12px}
+.mc{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.mc .name{font-size:20px}
+.mc .desc{font-size:16px}
+.mc .foot{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.mc .chip{font-size:12px}
+.logs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;position:relative}
+.lg{padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.lg .name{font-size:18px;white-space:normal}
+.lg .desc{font-size:15.5px;margin-top:0}
+.lg .k{align-self:flex-start;font-size:12.5px;padding:4px 8px}
+.chev{position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:22px;z-index:2;background:var(--bg);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.lgwrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.side2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:2px}
+</style>
+<div id="fig" class="slide">
+  <div>
+    <h1>LLM proxy</h1>
+    <div class="sub">One open-llm-proxy Deployment sends each chat request to a provider by model id, and logs every request and response.</div>
+  </div>
+
+  <div class="lane">Routing</div>
+  <div class="route">
+    <div class="callers">
+      <div class="card cl"><div class="tile blue sm">{{icon:app-window}}</div><div><div class="name">GLEN apps</div><div class="desc">Each app's nginx forwards /api/llm/ and adds the key.</div></div></div>
+      <div class="card cl"><div class="tile sage sm">{{icon:flask-conical}}</div><div><div class="name">Benchmark runner</div><div class="desc">Headless Jobs that drive the same agent loop.</div></div></div>
+      <div class="card cl"><div class="tile ext sm">{{icon:terminal}}</div><div><div class="name">Other clients</div><div class="desc">Anything holding the proxy key.</div></div></div>
+    </div>
+    <div class="arrow"><div class="lbl">OpenAI-style<br>chat request</div><span class="arr" data-dir="right" data-len="96"></span></div>
+    <div class="card px">
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="tile terra">{{icon:key-round}}</div>
+        <div style="flex:1"><div class="head" style="display:flex;justify-content:space-between;align-items:baseline"><div class="name">open-llm-proxy</div><div class="kind">Deployment ×3</div></div>
+        <div class="desc" style="margin-top:2px">biodiversity namespace, one in-cluster service</div></div>
+      </div>
+      <div class="steps">
+        <div class="st"><span class="step">1</span>Check the proxy key</div>
+        <div class="st"><span class="step">2</span>Match the model id to a provider</div>
+        <div class="st"><span class="step">3</span>Forward with that provider's key</div>
+        <div class="st"><span class="step">4</span>Log the request and the response</div>
+      </div>
+      <div style="margin-top:16px"><span class="repo">{{icon:github}}boettiger-lab/open-llm-proxy</span></div>
+    </div>
+    <div class="arrow"><div class="lbl">by model id</div><span class="arr" data-dir="right" data-len="96"></span></div>
+    <div class="classes">
+      <div class="card mc"><div class="tile terra sm">{{icon:cpu}}</div><div><div class="name">NRP hosted models</div><div class="desc">Open-weight models served on NRP. Any id not claimed by another provider goes here.</div></div></div>
+      <div class="card mc"><div class="tile ext sm">{{icon:cloud}}</div><div><div class="name">Commercial APIs</div><div class="desc">OpenRouter for ids with a vendor prefix, and Anthropic for claude ids.</div>
+        <div class="foot"><span class="chip">z-ai/</span><span class="chip">deepseek/</span><span class="chip">qwen/</span><span class="chip">claude-</span></div></div></div>
+      <div class="card mc"><div class="tile blue sm">{{icon:server}}</div><div><div class="name">DSE hardware</div><div class="desc">vLLM on the lab's own GPU servers, matched by exact id.</div>
+        <div class="foot"><span class="chip">nimbus</span><span class="chip">cirrus</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="lane" style="margin-top:8px">Logging</div>
+  <div class="lgwrap">
+    <div class="card lg"><span class="kind">Every 60 seconds</span><div class="name">Raw JSONL</div><div class="desc">Each worker flushes its records to the log bucket on NRP Ceph, with credentials scrubbed.</div><span class="k bkt">logs-open-llm-proxy</span><span class="chev">{{icon:chevron-right}}</span></div>
+    <div class="card lg"><span class="kind">Daily at 03:00 UTC</span><div class="name">Daily Parquet</div><div class="desc">A CronJob rolls the day into tables of entries, of turns and of sessions.</div><span class="k cron">{{icon:clock}}consolidate-daily</span><span class="chev">{{icon:chevron-right}}</span></div>
+    <div class="card lg"><span class="kind">Monthly on day 2</span><div class="name">Monthly Parquet</div><div class="desc">Completed months merge into one file each, kept indefinitely.</div><span class="k cron">{{icon:clock}}consolidate-monthly</span></div>
+    <div class="card lg"><span class="kind">Hourly</span><div class="name">Read-only mirror</div><div class="desc">Today's records copy to rustfs, where a scoped key can read them but change nothing.</div><span class="k cron">{{icon:clock}}mirror-raw-hourly</span></div>
+  </div>
+</div>
+<script src="../arrows.js"></script>

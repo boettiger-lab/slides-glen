@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fig.css">
+<style>
+.slide{width:1600px;height:900px;padding:30px 56px 26px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.legend{display:grid;grid-template-columns:repeat(3,auto);gap:8px 14px;font-family:var(--fmono);font-size:12.5px;color:var(--ink2);white-space:nowrap;align-items:center}
+.legend .it{display:flex;align-items:center;gap:8px}
+.legend .k{font-size:12px;padding:4px 8px}
+.body{flex:1;margin-top:14px;display:grid;grid-template-columns:232px minmax(0,1fr) 214px;gap:20px;min-height:0}
+.side{display:flex;flex-direction:column;gap:11px}
+.colhead{font-family:var(--fmono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.box{padding:13px 15px}
+.box .name{font-size:19px}
+.box .desc{font-size:15.5px;margin-top:7px}
+.nrp{border:2px solid var(--navy);border-radius:18px;padding:24px 14px 14px;position:relative;display:grid;grid-template-columns:1fr 1.32fr;grid-template-rows:auto auto auto;gap:12px;background:rgba(255,252,248,.35)}
+.tab{position:absolute;top:-13px;left:18px;background:var(--navy);color:var(--cream);font-family:var(--fmono);font-size:13px;letter-spacing:.08em;padding:4px 12px;border-radius:999px;display:flex;align-items:center;gap:7px}
+.tab .ic{font-size:14px;color:#A9B8E4}
+.ns{border:1.5px dashed var(--faint);border-radius:14px;padding:20px 12px 12px;position:relative;display:flex;flex-direction:column;gap:10px;background:rgba(255,252,248,.6)}
+.ns .lab{position:absolute;top:-11px;left:14px;background:var(--bg);padding:0 8px;font-family:var(--fmono);font-size:13.5px;color:var(--ink)}
+.ns .lab b{font-weight:400;color:var(--faint)}
+.row{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start}
+.rl{font-family:var(--fmono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.note{font-family:var(--fbody);font-style:italic;font-size:15px;color:var(--ink2);line-height:1.25}
+.storage{grid-column:1 / span 2;display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.st{background:#F2EADF;border:1.5px solid var(--tan-dk);border-radius:12px;padding:9px 12px;display:flex;gap:12px;align-items:center}
+.st .n{font-weight:700;font-size:17px;white-space:nowrap}
+.st .chips{gap:6px}
+.st .k{font-size:12.5px;padding:4px 8px;background:#FFFCF8}
+.orgs{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.org{display:flex;flex-wrap:wrap;gap:5px}
+.org .repo{font-size:11.5px;padding:2px 8px}
+.orgname{font-family:var(--fmono);font-size:12px;color:var(--faint);margin-bottom:3px}
+.ext{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:11px;align-items:center}
+.ext .n{font-weight:700;font-size:17px;white-space:nowrap}
+.ext .from{font-family:var(--fmono);font-size:11.5px;color:var(--faint);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.ext .from .ic{font-size:12px}
+</style>
+<div id="fig" class="slide">
+  <div class="top">
+    <div>
+      <h1>GLEN deployments on NRP</h1>
+      <div class="sub">Each chip is one Kubernetes object built from one repository.</div>
+    </div>
+    <div class="legend">
+      <span class="it"><span class="k">name</span>Deployment</span>
+      <span class="it"><span class="k job">name</span>Jobs</span>
+      <span class="it"><span class="k cron">{{icon:clock}}name</span>CronJob</span>
+      <span class="it"><span class="k dse">name</span>SchmidtDSE repo</span>
+      <span class="it"><span class="k">name</span>boettiger-lab repo</span>
+      <span class="it"><span class="k priv"><span class="lock">{{icon:lock}}</span>name</span>behind sign-in</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="side">
+      <div class="colhead">Outside NRP</div>
+      <div class="card box">
+        <div style="display:flex;gap:11px;align-items:center"><div class="tile blue sm">{{icon:app-window}}</div><div><div class="kind">Browser</div><div class="name">GLEN apps</div></div></div>
+        <div class="desc">Public apps open to anyone. Private apps ask for a Google sign-in or a shared password first.</div>
+      </div>
+      <div class="card box" style="flex:1">
+        <div style="display:flex;gap:11px;align-items:center"><div class="tile ext sm">{{icon:github}}</div><div><div class="kind">GitHub</div><div class="name">Repositories</div></div></div>
+        <div class="orgs">
+          <div><div class="orgname">SchmidtDSE</div><div class="org">
+            <span class="repo dse">glen</span><span class="repo dse">glen-template</span><span class="repo dse">geo-query</span><span class="repo dse">hexsdm</span><span class="repo dse">text-query</span><span class="repo dse">glen-in-a-box</span><span class="repo dse">6 apps</span></div></div>
+          <div><div class="orgname">boettiger-lab</div><div class="org">
+            <span class="repo">open-llm-proxy</span><span class="repo">geo-workflows</span><span class="repo">hexbuild</span><span class="repo">glen-benchmark</span><span class="repo">glen-ops</span><span class="repo">nrp-rustfs</span><span class="repo">16 apps</span></div></div>
+        </div>
+        <div class="desc">Each owner merges their own repo. glen-ops records pins and rollouts across all of them.</div>
+      </div>
+    </div>
+
+    <div class="nrp">
+      <div class="tab">{{icon:server}}NRP Nautilus</div>
+
+      <div class="ns"><span class="lab"><b>namespace</b> schmidtdse</span>
+        <div class="row"><span class="rl">Apps</span><div class="chips">
+          <span class="k">5 public apps</span>
+          <span class="k dse priv"><span class="lock">{{icon:lock}}</span>coasts</span>
+          <span class="k dse priv"><span class="lock">{{icon:lock}}</span>cacao-internal</span>
+          <span class="k priv"><span class="lock">{{icon:lock}}</span>high-seas-private</span></div></div>
+        <div class="row"><span class="rl">MCP</span><div class="chips">
+          <span class="k dse priv"><span class="lock">{{icon:lock}}</span>high-seas-text-query</span>
+          <span class="k dse priv"><span class="lock">{{icon:lock}}</span>wallacea-mcp</span></div></div>
+        <div class="row"><span class="rl">Upkeep</span><div class="chips">
+          <span class="k cron">{{icon:clock}}schmidtdse-refresh</span></div></div>
+        <div class="note">NRP culls long-running pods here after two weeks, so a weekly job re-creates them.</div>
+      </div>
+
+      <div class="ns"><span class="lab"><b>namespace</b> biodiversity</span>
+        <div class="row"><span class="rl">Apps</span><div class="chips">
+          <span class="k">13 public apps</span>
+          <span class="k priv"><span class="lock">{{icon:lock}}</span>wyoming</span>
+          <span class="k priv"><span class="lock">{{icon:lock}}</span>tpl-internal</span></div></div>
+        <div class="row"><span class="rl">MCP</span><div class="chips">
+          <span class="k dse">duckdb-mcp<span class="x">×6</span></span>
+          <span class="k dse">ca30x30-mcp<span class="x">×6</span></span>
+          <span class="k dse">sdm-mcp</span>
+          <span class="k dse priv"><span class="lock">{{icon:lock}}</span>wyoming-mcp</span>
+          <span class="k dse">dev-duckdb-mcp<span class="x">×2</span></span>
+          <span class="k dse">experimental-duckdb-mcp</span></div></div>
+        <div class="row"><span class="rl">LLM</span><div class="chips">
+          <span class="k">open-llm-proxy<span class="x">×3</span></span>
+          <span class="k cron">{{icon:clock}}log rollups<span class="x">×3</span></span></div></div>
+        <div class="row"><span class="rl">Eval</span><div class="chips">
+          <span class="k job">benchmark matrix</span></div></div>
+      </div>
+
+      <div class="storage">
+        <div class="st"><div class="tile tan sm">{{icon:database}}</div><div class="n">NRP Ceph S3</div><div class="chips">
+          <span class="k bkt">STAC catalog</span><span class="k bkt">public datasets</span><span class="k bkt">public-output</span><span class="k bkt">proxy logs</span></div></div>
+        <div class="st"><div class="tile tan sm">{{icon:hard-drive}}</div><div class="n">rustfs</div><div class="chips">
+          <span class="k bkt">log mirror</span><span class="k bkt priv"><span class="lock">{{icon:lock}}</span>private buckets</span></div></div>
+      </div>
+
+      <div class="ns"><span class="lab"><b>namespace</b> geo-workflows</span>
+        <div class="row"><span class="rl">Builds</span><div class="chips">
+          <span class="k job">dataset builds</span></div></div>
+        <div class="row"><span class="rl">Updates</span><div class="chips">
+          <span class="k cron">{{icon:clock}}coral-reef-watch<span class="x">×3</span></span></div></div>
+        <div class="note">Jobs run 50 pods at a time, and one build reached 7,614 chunks. The agent's identity here can manage Jobs and ConfigMaps and read pod logs, and nothing else.</div>
+      </div>
+
+      <div class="ns"><span class="lab"><b>namespace</b> boettiger-lab</span>
+        <div class="row"><span class="rl">Backup</span><div class="chips">
+          <span class="k cron">{{icon:clock}}minio-sync</span><span class="k cron">{{icon:clock}}source-sync</span><span class="k cron">{{icon:clock}}anon-reconcile</span></div></div>
+        <div class="row"><span class="rl">Watch</span><div class="chips">
+          <span class="k cron">{{icon:clock}}backup-watch</span><span class="k cron">{{icon:clock}}fleet-watch</span></div></div>
+        <div class="row"><span class="rl">Store</span><div class="chips">
+          <span class="k">rustfs</span></div></div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="colhead">Outside NRP</div>
+      <div class="ext"><div class="tile ext sm">{{icon:sparkles}}</div><div><div class="n">Model providers</div><div class="from">{{icon:arrow-left}}open-llm-proxy</div></div></div>
+      <div class="ext"><div class="tile ext sm">{{icon:cloud}}</div><div><div class="n">jsDelivr CDN</div><div class="from">{{icon:arrow-right}}browser loads glen</div></div></div>
+      <div class="ext"><div class="tile ext sm">{{icon:trophy}}</div><div><div class="n">Leaderboard</div><div class="from">{{icon:arrow-left}}benchmark scores</div></div></div>
+      <div style="flex:1"></div>
+      <div class="ext"><div class="tile ext sm">{{icon:archive}}</div><div><div class="n">MinIO mirror</div><div class="from">{{icon:arrow-left}}minio-sync</div></div></div>
+      <div class="ext"><div class="tile ext sm">{{icon:globe}}</div><div><div class="n">source.coop</div><div class="from">{{icon:arrow-left}}source-sync</div></div></div>
+      <div class="ext"><div class="tile ext sm">{{icon:bell}}</div><div><div class="n">Slack alerts</div><div class="from">{{icon:arrow-left}}watch jobs</div></div></div>
+    </div>
+  </div>
+</div>

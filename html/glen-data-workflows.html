@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fig.css">
+<style>
+.slide{width:1600px;height:900px;padding:40px 56px 36px;display:flex;flex-direction:column;gap:16px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:8px;align-items:stretch}
+.sg{padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.sg .top{display:flex;gap:12px;align-items:center}
+.sg .name{font-size:20px;white-space:normal}
+.sg .desc{font-size:16.5px;margin-top:0}
+.sg .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.sg .chev{position:absolute;right:-22px;top:42px;color:var(--faint);font-size:22px}
+.pods{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:4px}
+.pods i{display:block;aspect-ratio:1;border-radius:2px;background:#B1BD7F}
+.pods i.r{background:#C3674E}
+.pods i.q{background:#E9E0D2}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.back{grid-column:3 / span 3;position:relative;height:74px}
+.back svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lower{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;margin-top:auto}
+.lw{padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.lw .name{font-size:19px}
+.lw .desc{font-size:16px}
+.lw .foot{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.lgd{display:flex;gap:16px;font-family:var(--fmono);font-size:12px;color:var(--faint);margin-top:4px}
+.lgd span{display:flex;align-items:center;gap:5px}
+.lgd i{width:10px;height:10px;border-radius:2px;display:inline-block}
+</style>
+<div id="fig" class="slide">
+  <div>
+    <h1>Dataset production</h1>
+    <div class="sub">An agent turns a dataset request into a reviewed recipe, the cluster runs it in parallel, and checks against the live catalog decide whether it merges.</div>
+  </div>
+
+  <div class="lane">Request to published collection</div>
+  <div class="flow">
+    <div class="card sg">
+      <div class="top"><span class="step">1</span><div class="kind">GitHub issue</div></div>
+      <div class="name">Dataset request</div>
+      <div class="desc">States the source, extent, H3 resolution and target bucket.</div>
+      <div class="foot"><span class="repo">{{icon:github}}geo-workflows</span></div>
+      <span class="chev">{{icon:chevron-right}}</span>
+    </div>
+    <div class="card sg">
+      <div class="top"><span class="step">2</span><div class="kind">Agent</div><span class="tag warn">always on</span></div>
+      <div class="name">Recipe from hexbuild</div>
+      <div class="desc">The agent reads the source and the catalog, then generates the Job YAML with hexbuild.</div>
+      <div class="foot"><span class="repo">{{icon:github}}hexbuild</span></div>
+      <span class="chev">{{icon:chevron-right}}</span>
+    </div>
+    <div class="card sg">
+      <div class="top"><span class="step">3</span><div class="kind">Pull request</div></div>
+      <div class="name">Reviewed recipe</div>
+      <div class="desc">One PR per build, reviewed before anything runs on the cluster.</div>
+      <div class="foot"><span class="repo">{{icon:github}}geo-workflows</span></div>
+      <span class="chev">{{icon:chevron-right}}</span>
+    </div>
+    <div class="card sg">
+      <div class="top"><span class="step">4</span><div class="kind">Parallel Jobs</div></div>
+      <div class="name">Overnight build</div>
+      <div class="desc">Indexed Jobs or Armada, one pod per chunk.</div>
+      <div class="pods" id="pods"></div>
+      <div class="lgd"><span><i style="background:#B1BD7F"></i>done</span><span><i style="background:#C3674E"></i>running</span><span><i style="background:#E9E0D2"></i>queued</span></div>
+      <span class="chev">{{icon:chevron-right}}</span>
+    </div>
+    <div class="card sg">
+      <div class="top"><span class="step">5</span><div class="kind">Buckets</div></div>
+      <div class="name">STAC and S3</div>
+      <div class="desc">GeoParquet, PMTiles, COG and H3 hex parquet, with a STAC collection.</div>
+      <div class="foot"><span class="k bkt" style="font-size:12px;padding:4px 8px">public-&lt;name&gt;</span></div>
+    </div>
+  </div>
+
+  <div class="loop">
+    <div></div><div></div>
+    <div class="back">
+      <svg viewBox="0 0 900 74" preserveAspectRatio="none">
+        <path d="M750 0 V40 H150 V8" fill="none" stroke="#984934" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/>
+        <path d="M142 16 L150 4 L158 16" fill="none" stroke="#984934" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="position:absolute;left:0;right:0;top:48px;text-align:center;font-family:var(--fmono);font-size:14px;color:var(--terra-dk)">6 · verify-stac checks the live catalog through geo-query · a failure goes back to the agent · a pass merges</div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div class="card lw"><div class="tile sage sm">{{icon:bot}}</div><div><div class="name">The always-on agent</div><div class="desc">A headless agent works through the request queue and opens the PRs. It runs as its own ServiceAccount that can manage Jobs and read their logs, and nothing else.</div></div></div>
+    <div class="card lw"><div class="tile sage sm">{{icon:refresh-cw}}</div><div><div class="name">Scheduled updates</div><div class="desc">CronJobs re-run builds for live feeds daily, monthly or yearly.</div><div class="foot"><span class="k cron" style="font-size:12px;padding:4px 8px">{{icon:clock}}coral-reef-watch ×3</span></div></div></div>
+    <div class="card lw"><div class="tile tan sm">{{icon:archive}}</div><div><div class="name">Backups</div><div class="desc">Weekly copies off NRP to MinIO, and a licence-checked public mirror on source.coop.</div><div class="foot"><span class="k cron" style="font-size:12px;padding:4px 8px">{{icon:clock}}minio-sync</span><span class="k cron" style="font-size:12px;padding:4px 8px">{{icon:clock}}source-sync</span></div></div></div>
+  </div>
+</div>
+<script>
+const g=document.getElementById('pods');
+for(let i=0;i<200;i++){const e=document.createElement('i'); if(i>=118&&i<168) e.className='r'; else if(i>=168) e.className='q'; g.appendChild(e);}
+</script>

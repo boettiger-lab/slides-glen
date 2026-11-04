@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLEN Stack Architecture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of live 16:9 slides on the GLEN cream ground, captions below each.
+   Deliberately single-theme, matching the GLEN style guide and the slides themselves. */
+:root {
+  --bg: #F8F2EC; --card: #FFFCF8; --line: #DDD3C5; --ink: #3B3226; --muted: #574A38; --accent: #344B8F;
+  --fhead: "Bricolage Grotesque", system-ui, sans-serif; --fbody: "Crimson Pro", Georgia, serif; --fmono: "DM Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--fbody); font-size: 19px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 44px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--fhead); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin: 0 0 10px; text-wrap: balance; }
+h2 { font-family: var(--fhead); font-weight: 700; font-size: 1.5rem; margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.meta { font-family: var(--fmono); font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+section { margin-top: 44px; display: flex; flex-direction: column; gap: 14px; }
+.slide { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 14px 36px rgba(59,50,38,.12); }
+.slide { position: relative; aspect-ratio: 16 / 9; }
+.slide iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.links { font-family: var(--fmono); font-size: 13px; white-space: nowrap; }
+code { font-family: var(--fmono); font-size: .85em; }
+ul { padding-left: 1.2em; margin: 0; max-width: 72ch; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <h1>GLEN Stack Architecture</h1>
+    <p>Five slides that present GLEN as a set of independent parts: an overview, the deployments by namespace, and one slide each for the LLM proxy, dataset production, and the benchmark with glen-in-a-box.</p>
+    <p class="meta">Built 2026-11-04 from the code, the cluster and the glen-ops registry · Live HTML slides at 1600 × 900, scaled to fit, with PDF and PNG exports</p>
+  </header>
+  <section>
+    <h2>Architecture</h2>
+    <div class="slide"><iframe src="slides/glen-architecture.html" title="Architecture slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
+    <p>The browser is the hub. It sends chat to the LLM proxy and tool calls to each MCP server directly, so a new MCP server only has to be listed in an app's config. <span class="links"><a href="slides/glen-architecture.html">Full size</a> · <a href="glen-architecture.pdf">PDF</a> · <a href="glen-architecture.png">PNG</a></span></p>
+  </section>
+  <section>
+    <h2>Deployments</h2>
+    <div class="slide"><iframe src="slides/glen-deployments.html" title="Deployments slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
+    <p>Each chip is one Kubernetes object. The border shows its kind, the fill shows the GitHub org that owns its code, and a lock marks a private app or server behind sign-in. <span class="links"><a href="slides/glen-deployments.html">Full size</a> · <a href="glen-deployments.pdf">PDF</a> · <a href="glen-deployments.png">PNG</a></span></p>
+  </section>
+  <section>
+    <h2>LLM proxy</h2>
+    <div class="slide"><iframe src="slides/glen-llm-proxy.html" title="LLM proxy slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
+    <p>Routing goes by model id, to NRP by default, to OpenRouter or Anthropic by prefix, or to the DSE GPU servers by exact id. Every call lands in a tiered log. <span class="links"><a href="slides/glen-llm-proxy.html">Full size</a> · <a href="glen-llm-proxy.pdf">PDF</a> · <a href="glen-llm-proxy.png">PNG</a></span></p>
+  </section>
+  <section>
+    <h2>Dataset production</h2>
+    <div class="slide"><iframe src="slides/glen-data-workflows.html" title="Dataset production slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
+    <p>The validation loop runs from published output back to the pull request. Builds run 50 pods at a time per Job, and several builds overnight put hundreds of pods on the cluster. <span class="links"><a href="slides/glen-data-workflows.html">Full size</a> · <a href="glen-data-workflows.pdf">PDF</a> · <a href="glen-data-workflows.png">PNG</a></span></p>
+  </section>
+  <section>
+    <h2>Benchmark and glen-in-a-box</h2>
+    <div class="slide"><iframe src="slides/glen-benchmark-box.html" title="Benchmark and glen-in-a-box slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
+    <p>The benchmark exercises the live services with the same agent code as the browser. glen-in-a-box swaps each cluster part for a local container. <span class="links"><a href="slides/glen-benchmark-box.html">Full size</a> · <a href="glen-benchmark-box.pdf">PDF</a> · <a href="glen-benchmark-box.png">PNG</a></span></p>
+  </section>
+</div>
+<script>
+// Scale each 1600x900 slide to its container width.
+const ro = new ResizeObserver(es => es.forEach(e => {
+  const f = e.target.querySelector('iframe');
+  f.style.transform = `scale(${e.contentRect.width / 1600})`;
+}));
+document.querySelectorAll('.slide').forEach(d => ro.observe(d));
+</script>
+</body></html>
