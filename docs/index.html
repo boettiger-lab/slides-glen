@@ -37,7 +37,7 @@ a { color: var(--accent); }
   <section>
     <h2>Architecture</h2>
     <div class="slide"><iframe src="slides/glen-architecture.html" title="Architecture slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
-    <p>The browser is the hub. It sends chat to the LLM proxy and tool calls to each MCP server directly, so a new MCP server only has to be listed in an app's config. <span class="links"><a href="slides/glen-architecture.html">Full size</a> · <a href="glen-architecture.pdf">PDF</a> · <a href="glen-architecture.png">PNG</a></span></p>
+    <p>The browser is the hub. It sends chat to the LLM proxy and tool calls to each MCP server directly, so a new MCP server only has to be listed in an app's config. Map layers bypass the agent: the browser reads STAC and PMTiles from S3 directly, and gets raster tiles from TiTiler and hex tiles from geo-query. The builders write both spatial collections and text corpora. <span class="links"><a href="slides/glen-architecture.html">Full size</a> · <a href="glen-architecture.pdf">PDF</a> · <a href="glen-architecture.png">PNG</a></span></p>
   </section>
   <section>
     <h2>Deployments</h2>

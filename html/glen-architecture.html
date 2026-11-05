@@ -2,58 +2,67 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../fig.css">
 <style>
-.slide{width:1600px;height:900px;padding:40px 56px 36px;display:flex;flex-direction:column;gap:14px}
-.grid{display:grid;grid-template-columns:380px 130px minmax(0,1fr) 130px 380px;column-gap:0;row-gap:14px;align-items:stretch}
-.svc{display:flex;gap:18px;align-items:flex-start;padding:18px 22px;min-width:0}
+.slide{width:1600px;height:900px;padding:36px 56px 30px;display:flex;flex-direction:column;gap:10px}
+.cols{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;column-gap:0;align-items:stretch}
+.grid{row-gap:12px}
+.svc{display:flex;gap:16px;align-items:flex-start;padding:15px 20px;min-width:0}
 .svc .body{min-width:0;flex:1}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.foot{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
-.apps{grid-row:1 / span 2;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
-.appchips{display:flex;flex-wrap:wrap;gap:7px}
-.mcprow{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
-.mcprow:first-of-type{border-top:0}
-.mcprow .n{font-weight:700;font-size:19px;white-space:nowrap;width:118px}
-.mcprow .d{font-family:var(--fbody);font-size:17px;color:var(--ink2);flex:1}
-.mcprow.more .n,.mcprow.more .d{color:var(--faint)}
-.mcprow.more .n{font-weight:600}
-.vert{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--faint)}
-.async{display:grid;grid-template-columns:380px 130px minmax(0,1fr) 130px 380px;align-items:stretch}
+.foot{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.apps{grid-row:1 / span 2;padding:18px 20px;display:flex;flex-direction:column;gap:11px}
+.appchips{display:flex;flex-wrap:wrap;gap:6px}
+.cfg{font-family:var(--fmono);font-size:12.5px;color:var(--ink2);background:#F2EADF;border-radius:10px;padding:9px 11px;line-height:1.55}
+.cfg b{font-weight:500;color:var(--blue-dk,#344B8F)}
+.rows{margin-top:4px}
+.r{display:flex;align-items:center;gap:12px;padding:5px 0;border-top:1px solid var(--line)}
+.r:first-child{border-top:0}
+.r .n{font-weight:700;font-size:18px;white-space:nowrap;width:128px}
+.r .d{font-family:var(--fbody);font-size:16.5px;color:var(--ink2);flex:1}
+.r.more .n,.r.more .d{color:var(--faint)}
+.r.more .n{font-weight:600}
+.r .tag{font-size:11px}
+.downs{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;height:58px}
+.dn{display:flex;align-items:center;justify-content:center;gap:10px}
+.dn .lbl{font-family:var(--fmono);font-size:12.5px;color:var(--faint);line-height:1.35;text-align:left}
+.store{padding:14px 20px;display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:center}
+.half .t{font-weight:700;font-size:18px}
+.half .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.half{border-left:1px solid var(--line);padding-left:22px}
+.ups{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;height:34px}
 .jobs{position:relative}
 .jobs::before,.jobs::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:14px;background:var(--card);z-index:-1}
-.jobs::before{transform:translate(8px,8px)} .jobs::after{transform:translate(16px,16px);opacity:.7}
-.ops{padding:18px 22px;display:flex;flex-direction:column;gap:10px}
-.opsrow{display:flex;align-items:center;gap:10px;font-family:var(--fbody);font-size:18px;color:var(--ink2);white-space:nowrap}
-.opsrow .ic{font-size:18px;color:var(--sage-dk)}
+.jobs::before{transform:translate(7px,7px)} .jobs::after{transform:translate(14px,14px);opacity:.7}
+.ops{padding:15px 20px;display:flex;flex-direction:column;gap:9px}
+.opsrow{display:flex;align-items:center;gap:10px;font-family:var(--fbody);font-size:17px;color:var(--ink2);white-space:nowrap}
+.opsrow .ic{font-size:17px;color:var(--sage-dk)}
 </style>
 <div id="fig" class="slide">
   <div>
     <h1>GLEN architecture</h1>
-    <div class="sub">Each part is its own repository and deployment, so apps, models and data tools can change independently.</div>
+    <div class="sub">Each part is its own repository and deployment on NRP Nautilus, so apps, models, data tools and data can change independently.</div>
   </div>
 
-  <div class="lane" style="margin-top:6px">Interactive</div>
-  <div class="grid">
-    <!-- front end -->
+  <div class="lane" style="margin-top:4px">Interactive</div>
+  <div class="cols grid">
     <div class="card apps">
-      <div style="display:flex;gap:18px;align-items:center">
+      <div style="display:flex;gap:16px;align-items:center">
         <div class="tile blue">{{icon:app-window}}</div>
         <div><div class="kind">Static site in the browser</div><div class="name">GLEN apps</div></div>
       </div>
-      <div class="desc">The map, the chat and the agent loop run in the browser. Each app is a small repo of layers, prompt and model list.</div>
+      <div class="desc">The map, the chat and the agent loop run in the browser. Each app is a small repo of config, prompt and model list.</div>
+      <div class="cfg"><b>catalog</b> STAC catalog URL<br><b>titiler_url</b> raster tile server<br><b>mcp_url</b> MCP servers<br><b>collections</b> layers to show</div>
       <div class="appchips">
         <span class="chip">high-seas</span><span class="chip">global-30x30</span><span class="chip">ca-30x30</span>
-        <span class="chip">tpl</span><span class="chip">tpl-ca</span><span class="chip">wetlands</span>
-        <span class="chip">ca-wolves</span><span class="chip">cacao</span><span class="chip">coasts</span>
-        <span class="chip">wyoming</span><span class="chip">utah-public-lands</span><span class="chip">+ 12 more</span>
+        <span class="chip">tpl</span><span class="chip">wetlands</span><span class="chip">ca-wolves</span>
+        <span class="chip">cacao</span><span class="chip">coasts</span><span class="chip">wyoming</span><span class="chip">+ 14 more</span>
       </div>
-      <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+      <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <span class="repo dse">{{icon:github}}SchmidtDSE/glen</span>
-        <span class="repo dse">{{icon:github}}SchmidtDSE/glen-template</span>
+        <span class="repo dse">{{icon:github}}glen-template</span>
       </div>
     </div>
 
-    <div class="arrow"><div class="lbl">chat and<br>tool schemas</div><span class="arr" data-dir="both" data-len="120"></span></div>
-
+    <div class="arrow"><div class="lbl">chat and<br>tool schemas</div><span class="arr" data-dir="both" data-len="108"></span></div>
     <div class="card svc">
       <div class="tile terra">{{icon:key-round}}</div>
       <div class="body">
@@ -62,9 +71,7 @@
         <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/open-llm-proxy</span></div>
       </div>
     </div>
-
-    <div class="arrow"><div class="lbl">routes by<br>model id</div><span class="arr" data-dir="right" data-len="120"></span></div>
-
+    <div class="arrow"><div class="lbl">routes by<br>model id</div><span class="arr" data-dir="right" data-len="108"></span></div>
     <div class="card svc">
       <div class="tile ext">{{icon:sparkles}}</div>
       <div class="body">
@@ -73,42 +80,59 @@
       </div>
     </div>
 
-    <!-- row 2 -->
-    <div class="arrow"><div class="lbl">MCP tool calls</div><span class="arr" data-dir="both" data-len="120"></span></div>
-
+    <div class="arrow"><div class="lbl">MCP tool calls</div><span class="arr" data-dir="both" data-len="108"></span></div>
     <div class="card svc">
       <div class="tile terra">{{icon:plug}}</div>
       <div class="body">
         <div class="head"><div class="name">MCP servers</div><div class="kind">Deployments</div></div>
-        <div style="margin-top:6px">
-          <div class="mcprow"><span class="n">geo-query</span><span class="d">SQL and hex map tiles</span></div>
-          <div class="mcprow"><span class="n">hexsdm</span><span class="d">species distribution models</span></div>
-          <div class="mcprow"><span class="n">text-query</span><span class="d">search over the literature</span></div>
-          <div class="mcprow more"><span class="n">+ any server</span><span class="d">listed in the app's config</span></div>
+        <div class="rows">
+          <div class="r"><span class="n">geo-query</span><span class="d">SQL over hex parquet, guided by STAC</span></div>
+          <div class="r"><span class="n">text-query</span><span class="d">codebooks and extraction over corpora</span></div>
+          <div class="r"><span class="n">hexsdm</span><span class="d">species distribution models</span></div>
+          <div class="r more"><span class="n">+ any server</span><span class="d">listed in the app's config</span></div>
         </div>
-        <div class="foot" style="margin-top:6px"><span class="repo dse">{{icon:github}}SchmidtDSE</span></div></div>
       </div>
     </div>
-
-    <div class="arrow"><div class="lbl">DuckDB reads<br>parquet</div><span class="arr" data-dir="right" data-len="120"></span></div>
-
+    <div></div>
     <div class="card svc">
-      <div class="tile tan">{{icon:database}}</div>
+      <div class="tile tan">{{icon:map}}</div>
       <div class="body">
-        <div class="head"><div class="name">STAC and S3</div><div class="kind">Buckets</div></div>
-        <div class="desc">A STAC catalog over cloud-native files in NRP Ceph.</div>
-        <div class="foot"><span class="chip">GeoParquet</span><span class="chip">PMTiles</span><span class="chip">H3 hex</span><span class="chip">COG</span></div>
+        <div class="head"><div class="name">Tile servers</div><div class="kind">Deployments</div></div>
+        <div class="rows">
+          <div class="r"><span class="n" style="width:96px">TiTiler</span><span class="d">COG to raster tiles</span></div>
+          <div class="r"><span class="n" style="width:96px">geo-query</span><span class="d">hex parquet to vector tiles</span></div>
+        </div>
+        <div class="desc" style="margin-top:8px">The map fetches tiles from the servers named in the app's config.</div>
       </div>
     </div>
   </div>
 
-  <div class="async" style="margin:-4px 0 -8px">
-    <div></div><div></div><div></div><div></div>
-    <div class="vert"><span class="arr" data-dir="up" data-len="38"></span><span class="arrow"><span class="lbl">writes data and STAC</span></span></div>
+  <div class="downs">
+    <div class="dn"><span class="arr" data-dir="down" data-len="50"></span><span class="lbl">STAC and PMTiles<br>read directly</span></div>
+    <div></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="50"></span><span class="lbl">STAC metadata, hex parquet<br>and corpus tables</span></div>
+    <div></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="50"></span><span class="lbl">COG and hex parquet;<br>tiles go to the map</span></div>
+  </div>
+
+  <div class="card store">
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="tile tan">{{icon:database}}</div>
+      <div><div class="kind">Buckets on NRP Ceph and rustfs</div><div class="name">S3 storage</div></div>
+    </div>
+    <div class="half"><div class="t">Spatial collections</div>
+      <div class="chips"><span class="chip">STAC catalog</span><span class="chip">GeoParquet</span><span class="chip">PMTiles</span><span class="chip">COG</span><span class="chip">H3 hex parquet</span></div></div>
+    <div class="half"><div class="t">Text corpora</div>
+      <div class="chips"><span class="chip">passages</span><span class="chip">documents</span><span class="chip">H3 places</span><span class="chip">Croissant</span></div></div>
+  </div>
+
+  <div class="ups">
+    <div></div><div></div>
+    <div class="dn" style="grid-column:3 / span 3;justify-content:flex-end;padding-right:150px"><span class="arr" data-dir="up" data-len="30"></span><span class="lbl">write data and metadata</span></div>
   </div>
 
   <div class="lane">Asynchronous</div>
-  <div class="async" style="margin-bottom:22px">
+  <div class="cols">
     <div class="card ops">
       <div style="display:flex;gap:14px;align-items:center">
         <div class="tile sage sm">{{icon:clock}}</div>
@@ -121,22 +145,24 @@
     <div class="card svc">
       <div class="tile sage">{{icon:git-branch}}</div>
       <div class="body">
-        <div class="head"><div class="name">geo-workflows</div><div class="kind">Repo</div></div>
-        <div class="desc">One reviewed recipe per dataset, from issue to published collection.</div>
-        <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/geo-workflows</span></div>
+        <div class="head"><div class="name">Workflows</div><div class="kind">Repos of recipes</div></div>
+        <div class="rows">
+          <div class="r"><span class="n">geo-workflows</span><span class="d">one reviewed recipe per dataset</span></div>
+          <div class="r"><span class="n">text-workflows</span><span class="d">one recipe per corpus</span></div>
+        </div>
       </div>
     </div>
-    <div class="arrow"><div class="lbl">generates<br>Job YAML</div><span class="arr" data-dir="right" data-len="120"></span></div>
+    <div class="arrow"><div class="lbl">generates<br>Job YAML</div><span class="arr" data-dir="right" data-len="108"></span></div>
     <div class="card svc jobs">
       <div class="tile sage">{{icon:layers}}</div>
       <div class="body">
-        <div class="head"><div class="name">hexbuild</div><div class="kind">Parallel Jobs</div></div>
-        <div class="desc">Converts sources and indexes them on the H3 grid.</div>
-        <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/hexbuild</span></div>
+        <div class="head"><div class="name">Builders</div><div class="kind">Parallel Jobs</div></div>
+        <div class="rows">
+          <div class="r"><span class="n" style="width:104px">geo-ingest</span><span class="d">sources to H3 hex</span></div>
+          <div class="r"><span class="n" style="width:104px">text-ingest</span><span class="d">documents to tables</span></div>
+        </div>
       </div>
     </div>
   </div>
-
-  <div class="band" style="margin-top:auto;position:relative;top:0">{{icon:server}}<span>The services, jobs and storage run on <b>NRP Nautilus</b>, the Kubernetes cluster of the NSF National Research Platform.</span></div>
 </div>
 <script src="../arrows.js"></script>
