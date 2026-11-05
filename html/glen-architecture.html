@@ -21,14 +21,14 @@
 .r.more .n,.r.more .d{color:var(--faint)}
 .r.more .n{font-weight:600}
 .r .tag{font-size:11px}
-.downs{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;height:58px}
+.downs{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;height:46px}
 .dn{display:flex;align-items:center;justify-content:center;gap:10px}
 .dn .lbl{font-family:var(--fmono);font-size:12.5px;color:var(--faint);line-height:1.35;text-align:left}
-.store{padding:14px 20px;display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:center}
+.store{padding:14px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
 .half .t{font-weight:700;font-size:18px}
 .half .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .half{border-left:1px solid var(--line);padding-left:22px}
-.ups{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;height:34px}
+.ups{display:grid;grid-template-columns:360px 118px minmax(0,1fr) 118px 360px;height:28px}
 .jobs{position:relative}
 .jobs::before,.jobs::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:14px;background:var(--card);z-index:-1}
 .jobs::before{transform:translate(7px,7px)} .jobs::after{transform:translate(14px,14px);opacity:.7}
@@ -87,7 +87,6 @@
         <div class="head"><div class="name">MCP servers</div><div class="kind">Deployments</div></div>
         <div class="rows">
           <div class="r"><span class="n">geo-query</span><span class="d">SQL over hex parquet, guided by STAC</span></div>
-          <div class="r"><span class="n">text-query</span><span class="d">codebooks and extraction over corpora</span></div>
           <div class="r"><span class="n">hexsdm</span><span class="d">species distribution models</span></div>
           <div class="r more"><span class="n">+ any server</span><span class="d">listed in the app's config</span></div>
         </div>
@@ -103,32 +102,31 @@
           <div class="r"><span class="n" style="width:96px">geo-query</span><span class="d">hex parquet to vector tiles</span></div>
         </div>
         <div class="desc" style="margin-top:8px">The map fetches tiles from the servers named in the app's config.</div>
+        <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/nautilus</span></div>
       </div>
     </div>
   </div>
 
   <div class="downs">
-    <div class="dn"><span class="arr" data-dir="down" data-len="50"></span><span class="lbl">STAC and PMTiles<br>read directly</span></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">STAC and PMTiles<br>read directly</span></div>
     <div></div>
-    <div class="dn"><span class="arr" data-dir="down" data-len="50"></span><span class="lbl">STAC metadata, hex parquet<br>and corpus tables</span></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">STAC metadata<br>and hex parquet</span></div>
     <div></div>
-    <div class="dn"><span class="arr" data-dir="down" data-len="50"></span><span class="lbl">COG and hex parquet;<br>tiles go to the map</span></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">COG and hex parquet;<br>tiles go to the map</span></div>
   </div>
 
   <div class="card store">
     <div style="display:flex;gap:14px;align-items:center">
       <div class="tile tan">{{icon:database}}</div>
-      <div><div class="kind">Buckets on NRP Ceph and rustfs</div><div class="name">S3 storage</div></div>
+      <div><div class="kind">Buckets on NRP Ceph</div><div class="name">STAC and S3</div></div>
     </div>
-    <div class="half"><div class="t">Spatial collections</div>
+    <div class="half"><div class="t">A STAC catalog over cloud-native spatial collections</div>
       <div class="chips"><span class="chip">STAC catalog</span><span class="chip">GeoParquet</span><span class="chip">PMTiles</span><span class="chip">COG</span><span class="chip">H3 hex parquet</span></div></div>
-    <div class="half"><div class="t">Text corpora</div>
-      <div class="chips"><span class="chip">passages</span><span class="chip">documents</span><span class="chip">H3 places</span><span class="chip">Croissant</span></div></div>
   </div>
 
   <div class="ups">
     <div></div><div></div>
-    <div class="dn" style="grid-column:3 / span 3;justify-content:flex-end;padding-right:150px"><span class="arr" data-dir="up" data-len="30"></span><span class="lbl">write data and metadata</span></div>
+    <div class="dn" style="grid-column:3 / span 3;justify-content:flex-end;padding-right:150px"><span class="arr" data-dir="up" data-len="26"></span><span class="lbl">write data and metadata</span></div>
   </div>
 
   <div class="lane">Asynchronous</div>
@@ -145,22 +143,18 @@
     <div class="card svc">
       <div class="tile sage">{{icon:git-branch}}</div>
       <div class="body">
-        <div class="head"><div class="name">Workflows</div><div class="kind">Repos of recipes</div></div>
-        <div class="rows">
-          <div class="r"><span class="n">geo-workflows</span><span class="d">one reviewed recipe per dataset</span></div>
-          <div class="r"><span class="n">text-workflows</span><span class="d">one recipe per corpus</span></div>
-        </div>
+        <div class="head"><div class="name">geo-workflows</div><div class="kind">Repo</div></div>
+        <div class="desc">One reviewed recipe per dataset.</div>
+        <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/geo-workflows</span></div>
       </div>
     </div>
     <div class="arrow"><div class="lbl">generates<br>Job YAML</div><span class="arr" data-dir="right" data-len="108"></span></div>
     <div class="card svc jobs">
       <div class="tile sage">{{icon:layers}}</div>
       <div class="body">
-        <div class="head"><div class="name">Builders</div><div class="kind">Parallel Jobs</div></div>
-        <div class="rows">
-          <div class="r"><span class="n" style="width:104px">geo-ingest</span><span class="d">sources to H3 hex</span></div>
-          <div class="r"><span class="n" style="width:104px">text-ingest</span><span class="d">documents to tables</span></div>
-        </div>
+        <div class="head"><div class="name">geo-ingest</div><div class="kind">Parallel Jobs</div></div>
+        <div class="desc">Converts sources to cloud-native formats on the H3 grid.</div>
+        <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/geo-ingest</span></div>
       </div>
     </div>
   </div>

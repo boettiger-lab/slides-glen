@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fig.css">
+<style>
+.slide{width:1600px;height:900px;padding:40px 56px 36px;display:flex;flex-direction:column;gap:14px}
+.cmp{flex-shrink:0;display:grid;grid-template-columns:150px minmax(0,1fr) 54px minmax(0,1fr);row-gap:14px;align-items:stretch;margin-top:4px}
+.ch{display:flex;align-items:center;gap:14px;padding:0 4px 2px}
+.ch .name{font-size:25px}
+.role{font-family:var(--fmono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center}
+.c{padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.c .t{display:flex;align-items:center;gap:10px}
+.c .n{font-weight:700;font-size:19px;white-space:nowrap}
+.c .d{font-family:var(--fbody);font-size:16.5px;color:var(--ink2);line-height:1.25}
+.c .chips{display:flex;flex-wrap:wrap;gap:6px}
+.c .chip{font-size:12.5px}
+.c.txt{border-style:dashed}
+.mid{display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.tag.ok{background:#E6EBD3;color:#5B6437;border-color:#B1BD7F}
+.lower{flex-shrink:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:34px}
+.lw{padding:16px 20px;display:flex;gap:16px;align-items:flex-start}
+.lw .name{font-size:20px}
+.lw .desc{font-size:16.5px}
+.lw .foot{margin-top:9px;display:flex;flex-wrap:wrap;gap:7px}
+.lw .k{font-size:12.5px;padding:4px 8px}
+</style>
+<div id="fig" class="slide">
+  <div>
+    <h1>Text stack</h1>
+    <div class="sub">The text stack follows the spatial design with one repository per role, so documents become tables an agent queries like any other layer.</div>
+  </div>
+
+  <div class="cmp">
+    <div></div>
+    <div class="ch"><div class="tile sage sm">{{icon:map}}</div><div class="name">Spatial stack</div><span class="tag ok">in production</span></div>
+    <div></div>
+    <div class="ch"><div class="tile blue sm">{{icon:file-text}}</div><div class="name">Text stack</div><span class="tag">new</span></div>
+
+    <div class="role">Recipes</div>
+    <div class="card c"><div class="t"><span class="n">geo-workflows</span></div><div class="d">One reviewed recipe per dataset, from issue to published collection.</div></div>
+    <div class="mid">{{icon:arrow-right}}</div>
+    <div class="card c txt"><div class="t"><span class="n">text-workflows</span><span class="tag">pilot</span></div><div class="d">One recipe per corpus, setting its sources, scope, languages and gazetteers.</div></div>
+
+    <div class="role">Builder</div>
+    <div class="card c"><div class="t"><span class="n">geo-ingest</span></div><div class="d">Converts vector and raster sources and indexes them on the H3 grid, as parallel Jobs.</div></div>
+    <div class="mid">{{icon:arrow-right}}</div>
+    <div class="card c txt"><div class="t"><span class="n">text-ingest</span><span class="tag warn">in design</span></div><div class="d">Turns documents into tables of passages and references, with OCR, structure and places.</div></div>
+
+    <div class="role">Data on S3</div>
+    <div class="card c"><div class="chips"><span class="chip">GeoParquet</span><span class="chip">PMTiles</span><span class="chip">COG</span><span class="chip">H3 hex parquet</span></div></div>
+    <div class="mid">{{icon:arrow-right}}</div>
+    <div class="card c txt"><div class="chips"><span class="chip">documents</span><span class="chip">passages</span><span class="chip">references</span><span class="chip">H3 places</span></div></div>
+
+    <div class="role">Metadata</div>
+    <div class="card c"><div class="d">A STAC catalog that the apps and the agent both read.</div></div>
+    <div class="mid">{{icon:arrow-right}}</div>
+    <div class="card c txt"><div class="d">Croissant and CSL-JSON, with a thin STAC record so the catalog can find the corpus.</div></div>
+
+    <div class="role">Query tool</div>
+    <div class="card c"><div class="t"><span class="n">geo-query</span></div><div class="d">An MCP server for SQL over hex parquet, guided by STAC.</div></div>
+    <div class="mid">{{icon:arrow-right}}</div>
+    <div class="card c txt"><div class="t"><span class="n">text-query</span><span class="tag ok">live in one app</span></div><div class="d">An MCP server that runs codebooks over any text column a SQL query returns.</div></div>
+  </div>
+
+  <div class="lower">
+    <div class="card lw"><div class="tile blue sm">{{icon:lock}}</div><div><div class="name">Running today in the private High Seas app</div>
+      <div class="desc">The app's agent codes passages from a literature corpus that was ingested by hand. The corpus sits in a private rustfs bucket, read with a key scoped to it.</div>
+      <div class="foot"><span class="k priv"><span class="lock">{{icon:lock}}</span>high-seas-private</span><span class="k dse priv"><span class="lock">{{icon:lock}}</span>high-seas-text-query</span><span class="k bkt priv"><span class="lock">{{icon:lock}}</span>high-seas-lit</span></div></div></div>
+    <div class="card lw"><div class="tile sage sm">{{icon:hexagon}}</div><div><div class="name">One grid for both</div>
+      <div class="desc">Places named in a passage are stored as H3 cells, so coded passages join the spatial layers on the same grid.</div></div></div>
+  </div>
+</div>

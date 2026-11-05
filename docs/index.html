@@ -31,13 +31,13 @@ a { color: var(--accent); }
 <div class="wrap">
   <header>
     <h1>GLEN Stack Architecture</h1>
-    <p>Five slides that present GLEN as a set of independent parts: an overview, the deployments by namespace, and one slide each for the LLM proxy, dataset production, and the benchmark with glen-in-a-box.</p>
+    <p>Six slides that present GLEN as a set of independent parts: an overview, the deployments by namespace, and one slide each for the LLM proxy, dataset production, the text stack, and the benchmark with glen-in-a-box.</p>
     <p class="meta">Built 2026-11-04 from the code, the cluster and the glen-ops registry · Live HTML slides at 1600 × 900, scaled to fit, with PDF and PNG exports</p>
   </header>
   <section>
     <h2>Architecture</h2>
     <div class="slide"><iframe src="slides/glen-architecture.html" title="Architecture slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
-    <p>The browser is the hub. It sends chat to the LLM proxy and tool calls to each MCP server directly, so a new MCP server only has to be listed in an app's config. Map layers bypass the agent: the browser reads STAC and PMTiles from S3 directly, and gets raster tiles from TiTiler and hex tiles from geo-query. The builders write both spatial collections and text corpora. <span class="links"><a href="slides/glen-architecture.html">Full size</a> · <a href="glen-architecture.pdf">PDF</a> · <a href="glen-architecture.png">PNG</a></span></p>
+    <p>The browser is the hub. It sends chat to the LLM proxy and tool calls to each MCP server directly, so a new MCP server only has to be listed in an app's config. Map layers bypass the agent: the browser reads STAC and PMTiles from S3 directly, and gets raster tiles from TiTiler and hex tiles from geo-query. <span class="links"><a href="slides/glen-architecture.html">Full size</a> · <a href="glen-architecture.pdf">PDF</a> · <a href="glen-architecture.png">PNG</a></span></p>
   </section>
   <section>
     <h2>Deployments</h2>
@@ -53,6 +53,11 @@ a { color: var(--accent); }
     <h2>Dataset production</h2>
     <div class="slide"><iframe src="slides/glen-data-workflows.html" title="Dataset production slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
     <p>The validation loop runs from published output back to the pull request. Builds run 50 pods at a time per Job, and several builds overnight put hundreds of pods on the cluster. <span class="links"><a href="slides/glen-data-workflows.html">Full size</a> · <a href="glen-data-workflows.pdf">PDF</a> · <a href="glen-data-workflows.png">PNG</a></span></p>
+  </section>
+  <section>
+    <h2>Text stack</h2>
+    <div class="slide"><iframe src="slides/glen-text-stack.html" title="Text stack slide" width="1600" height="900" loading="lazy" scrolling="no"></iframe></div>
+    <p>The text stack repeats the spatial design role for role. text-query already runs in the private High Seas app over a corpus ingested by hand, while text-ingest is still in design. <span class="links"><a href="slides/glen-text-stack.html">Full size</a> · <a href="glen-text-stack.pdf">PDF</a> · <a href="glen-text-stack.png">PNG</a></span></p>
   </section>
   <section>
     <h2>Benchmark and glen-in-a-box</h2>
