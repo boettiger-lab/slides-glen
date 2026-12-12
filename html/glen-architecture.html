@@ -50,7 +50,7 @@
         <div><div class="kind">Static site in the browser</div><div class="name">GLEN apps</div></div>
       </div>
       <div class="desc">The map, the chat and the agent loop run in the browser. Each app is a small repo of config, prompt and model list.</div>
-      <div class="cfg"><b>catalog</b> STAC catalog URL<br><b>titiler_url</b> raster tile server<br><b>mcp_url</b> MCP servers<br><b>collections</b> layers to show</div>
+      <div class="cfg"><b>catalog</b> Portolan catalog URL<br><b>titiler_url</b> raster tile server<br><b>mcp_url</b> MCP servers<br><b>collections</b> layers to show</div>
       <div class="appchips">
         <span class="chip">high-seas</span><span class="chip">global-30x30</span><span class="chip">ca-30x30</span>
         <span class="chip">tpl</span><span class="chip">wetlands</span><span class="chip">ca-wolves</span>
@@ -86,7 +86,7 @@
       <div class="body">
         <div class="head"><div class="name">MCP servers</div><div class="kind">Deployments</div></div>
         <div class="rows">
-          <div class="r"><span class="n">geo-query</span><span class="d">SQL over hex parquet, guided by STAC</span></div>
+          <div class="r"><span class="n">duckdb-geo</span><span class="d">SQL over hex parquet, guided by the catalog</span></div>
           <div class="r"><span class="n">hexsdm</span><span class="d">species distribution models</span></div>
           <div class="r more"><span class="n">+ any server</span><span class="d">listed in the app's config</span></div>
         </div>
@@ -99,7 +99,7 @@
         <div class="head"><div class="name">Tile servers</div><div class="kind">Deployments</div></div>
         <div class="rows">
           <div class="r"><span class="n" style="width:96px">TiTiler</span><span class="d">COG to raster tiles</span></div>
-          <div class="r"><span class="n" style="width:96px">geo-query</span><span class="d">hex parquet to vector tiles</span></div>
+          <div class="r"><span class="n" style="width:96px">duckdb-geo</span><span class="d">hex parquet to vector tiles</span></div>
         </div>
         <div class="desc" style="margin-top:8px">The map fetches tiles from the servers named in the app's config.</div>
         <div class="foot"><span class="repo">{{icon:github}}boettiger-lab/nautilus</span></div>
@@ -108,9 +108,9 @@
   </div>
 
   <div class="downs">
-    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">STAC and PMTiles<br>read directly</span></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">catalog and PMTiles<br>read directly</span></div>
     <div></div>
-    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">STAC metadata<br>and hex parquet</span></div>
+    <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">catalog records<br>and hex parquet</span></div>
     <div></div>
     <div class="dn"><span class="arr" data-dir="down" data-len="40"></span><span class="lbl">COG and hex parquet;<br>tiles go to the map</span></div>
   </div>
@@ -118,10 +118,10 @@
   <div class="card store">
     <div style="display:flex;gap:14px;align-items:center">
       <div class="tile tan">{{icon:database}}</div>
-      <div><div class="kind">Buckets on NRP Ceph</div><div class="name">STAC and S3</div></div>
+      <div><div class="kind">Buckets on NRP Ceph</div><div class="name">Portolan and S3</div></div>
     </div>
-    <div class="half"><div class="t">A STAC catalog over cloud-native spatial collections</div>
-      <div class="chips"><span class="chip">STAC catalog</span><span class="chip">GeoParquet</span><span class="chip">PMTiles</span><span class="chip">COG</span><span class="chip">H3 hex parquet</span></div></div>
+    <div class="half"><div class="t">A Portolan catalog of STAC records over cloud-native collections</div>
+      <div class="chips"><span class="chip">Portolan catalog</span><span class="chip">GeoParquet</span><span class="chip">PMTiles</span><span class="chip">COG</span><span class="chip">H3 hex parquet</span></div></div>
   </div>
 
   <div class="ups">

@@ -51,20 +51,20 @@
     <div class="card c txt"><div class="chips"><span class="chip">documents</span><span class="chip">passages</span><span class="chip">references</span><span class="chip">H3 places</span></div></div>
 
     <div class="role">Metadata</div>
-    <div class="card c"><div class="d">A STAC catalog that the apps and the agent both read.</div></div>
+    <div class="card c"><div class="d">A Portolan catalog of STAC records that the apps and the agent both read.</div></div>
     <div class="mid">{{icon:arrow-right}}</div>
     <div class="card c txt"><div class="d">Croissant and CSL-JSON, with a thin STAC record so the catalog can find the corpus.</div></div>
 
     <div class="role">Query tool</div>
-    <div class="card c"><div class="t"><span class="n">geo-query</span></div><div class="d">An MCP server for SQL over hex parquet, guided by STAC.</div></div>
+    <div class="card c"><div class="t"><span class="n">duckdb-geo</span></div><div class="d">An MCP server for SQL over hex parquet, guided by the catalog.</div></div>
     <div class="mid">{{icon:arrow-right}}</div>
-    <div class="card c txt"><div class="t"><span class="n">text-query</span><span class="tag ok">live in one app</span></div><div class="d">An MCP server that runs codebooks over any text column a SQL query returns.</div></div>
+    <div class="card c txt"><div class="t"><span class="n">text-query</span><span class="tag ok">live in two apps</span></div><div class="d">An MCP server that runs codebooks over any text column a SQL query returns.</div></div>
   </div>
 
   <div class="lower">
-    <div class="card lw"><div class="tile blue sm">{{icon:lock}}</div><div><div class="name">Running today in the private High Seas app</div>
-      <div class="desc">The app's agent codes passages from a literature corpus that was ingested by hand. The corpus sits in a private rustfs bucket, read with a key scoped to it.</div>
-      <div class="foot"><span class="k priv"><span class="lock">{{icon:lock}}</span>high-seas-private</span><span class="k dse priv"><span class="lock">{{icon:lock}}</span>high-seas-text-query</span><span class="k bkt priv"><span class="lock">{{icon:lock}}</span>high-seas-lit</span></div></div></div>
+    <div class="card lw"><div class="tile blue sm">{{icon:lock}}</div><div><div class="name">Running today in two apps</div>
+      <div class="desc">In the private High Seas app the agent codes passages from a literature corpus in a private bucket. In Disturbance Explorer it quotes and codes the agency documents for 291 listed species, from public tables.</div>
+      <div class="foot"><span class="k priv"><span class="lock">{{icon:lock}}</span>high-seas-private</span><span class="k dse priv"><span class="lock">{{icon:lock}}</span>high-seas-text-query</span><span class="k bkt priv"><span class="lock">{{icon:lock}}</span>high-seas-lit</span><span class="k dse">disturbance-text-query</span></div></div></div>
     <div class="card lw"><div class="tile sage sm">{{icon:hexagon}}</div><div><div class="name">One grid for both</div>
       <div class="desc">Places named in a passage are stored as H3 cells, so coded passages join the spatial layers on the same grid.</div></div></div>
   </div>
