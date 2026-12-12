@@ -42,7 +42,7 @@
           <div class="card c"><div class="name">Question bank</div><div class="desc">175 questions from 8 apps, each with a gold answer and runnable SQL.</div></div></div>
         <div class="ln"><div class="rail"><div class="dot" style="background:linear-gradient(135deg,#9aa866,#5B6437)">{{icon:layers}}</div><div class="bar"></div></div>
           <div class="card c"><div class="name">Headless runner Jobs</div><div class="desc">The browser's agent code runs as a matrix Job, one cell per question, model and trial. One run had 688 cells.</div>
-            <div class="foot"><span class="chip">open-llm-proxy</span><span class="chip">geo-query</span><span class="chip">same STAC and S3</span></div></div></div>
+            <div class="foot"><span class="chip">open-llm-proxy</span><span class="chip">duckdb-geo</span><span class="chip">same catalog and S3</span></div></div></div>
         <div class="ln"><div class="rail"><div class="dot" style="background:linear-gradient(135deg,#a8987f,#574A38)">{{icon:scale}}</div><div class="bar"></div></div>
           <div class="card c"><div class="name">Grading</div><div class="desc">66 questions grade mechanically against the gold, and 109 by a judge model.</div></div></div>
         <div class="ln"><div class="rail"><div class="dot" style="background:linear-gradient(135deg,#6f8ad8,#344B8F)">{{icon:trophy}}</div></div>
@@ -59,7 +59,7 @@
         <div class="tab">{{icon:laptop}}one machine</div>
         <div class="card svc wide"><div class="tile blue sm">{{icon:app-window}}</div><div><div class="name">webapp</div><div class="as">nginx with the app and vendored JS, in place of the CDN</div></div></div>
         <div class="card svc"><div class="tile terra sm">{{icon:cpu}}</div><div><div class="name">llama.cpp</div><div class="as">in place of the proxy and models</div></div></div>
-        <div class="card svc"><div class="tile terra sm">{{icon:plug}}</div><div><div class="name">geo-query</div><div class="as">the same MCP image</div></div></div>
+        <div class="card svc"><div class="tile terra sm">{{icon:plug}}</div><div><div class="name">duckdb-geo</div><div class="as">the same MCP image</div></div></div>
         <div class="card svc"><div class="tile tan sm">{{icon:hard-drive}}</div><div><div class="name">rustfs</div><div class="as">in place of NRP Ceph S3</div></div></div>
         <div class="card svc"><div class="tile tan sm">{{icon:map}}</div><div><div class="name">TiTiler and basemap</div><div class="as">local raster and base tiles</div></div></div>
       </div>
